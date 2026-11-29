@@ -1,0 +1,28 @@
+      $("#pjCount").textContent = `${pad(C.projects.length)} shipped · ${pad(C.comingSoon.length)} on the way`;
+      $("#projectList").innerHTML = C.projects.map((p, i) => `
+        <article class="pj-feature reveal" data-testid="project-card-${i}">
+          <div>
+            <div class="pj-meta"><span class="pj-badge mono"><i></i>${p.kind}</span><span class="pj-idx">No. ${pad(i + 1)}</span></div>
+            <h3 class="pj-title">${p.title}</h3>
+            <p class="pj-text">${p.text}</p>
+            <div class="pj-tags">${p.tags.map((t) => `<span class="mono">${t}</span>`).join("")}</div>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-testid="project-link-${i}">${p.linkLabel} ${ic("arrow-up-right")}</a>
+          </div>
+          <div class="pj-window" aria-hidden="true">
+            <div class="term-top"><i></i><i></i><i></i></div>
+            <div class="dim">$ git clone ${p.title}</div>
+            <div><span class="hl">${p.title}/</span></div>
+            <div class="dim">├── 60+ scripts/</div>
+            <div>├── ${p.myScript || "my-script"}/<span class="me">my contribution</span></div>
+            <div class="dim">└── README.md</div>
+            <div class="dim">$ git push → <span class="hl">pull request ✓</span></div>
+          </div>
+        </article>`).join("");
+      $("#soonList").innerHTML = C.comingSoon.map((s, i) => `
+        <div class="soon reveal" style="--d:${i * 0.1}s" data-testid="project-soon-${i}">
+          <span class="plus">${ic("plus")}</span>
+          <div><span class="mono" style="color:var(--muted)">No. ${pad(C.projects.length + i + 1)} · Coming soon</span><h4>${s.title}</h4><p>${s.text}</p></div>
+          <span class="load"></span>
+        </div>`).join("");
+
+      $("#interestList").innerHTML
